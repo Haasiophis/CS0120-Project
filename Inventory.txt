@@ -1,0 +1,3 @@
+Strange Berries,5,1,A handful of weird berries.
+Expired Milk,1,4,It smells terrible.
+The Holy Grail,2,100,We're not sure how we got 2 of them.
