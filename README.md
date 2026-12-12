@@ -1,7 +1,7 @@
 # CS0120-Project
 final project for programming 1
 
-this program has an inventory management system for items declared in the Inventory.txt file.  
+this program has an inventory management system for items declared in the Inventory.txt file.  Inventory.txt AND Item.java must both be in a folder named "project".  
 
 You can read in multiple items so long as they are entered in this format:
 
