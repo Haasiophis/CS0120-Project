@@ -6,6 +6,10 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.io.FileNotFoundException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.io.IOException;
 
 public class Item {
 
@@ -32,7 +36,7 @@ public class Item {
         while (fileReader.hasNextLine()) {
             String line = fileReader.nextLine();
 
-                String[] parts = line.split(",\\s*");
+                String[] parts = line.split(",");
                 String inputName = parts[0];
                 int inputCount = Integer.parseInt(parts[1]);
                 int inputPrice = Integer.parseInt(parts[2]);
@@ -138,6 +142,17 @@ public class Item {
         for (Item s:myShopList){
             System.out.println(s.itemName + ", Count: " + s.count + ", Price: " + s.price + ", Desc: " + s.itemDesc);
         }
+        //now add a the new item into the file.
+        try{
+            Path filePath = Path.of("project/Inventory.txt");
+            String contentToAppend = String.format("%n%s,%d,%d,%s",inputName,inputCount,inputPrice,inputDesc);
+            Files.writeString(filePath, contentToAppend, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            System.out.println("file edited.");
+        }
+        catch (IOException e){
+            System.out.println("IOException");
+        }
+    
     }
     private static void deleteItem(){
         //select index of array, remove it from arraylist
@@ -166,6 +181,23 @@ public class Item {
             }
         }
         //also need to catch if the number goes beyond index of array. index out of bounds exception
+        //writing it to file: delete whole file and just throw a new myShopList in
+        try{
+            Path filePath = Path.of("project/Inventory.txt");
+
+            String replaceInventory = "";//iterate thru the array andprint it all in
+            Files.write(filePath, new byte[0]);
+
+            for (Item s:myShopList){
+                replaceInventory = String.format("%n%s,%d,%d,%s",s.itemName,s.count,s.price,s.itemDesc);
+                Files.writeString(filePath, replaceInventory, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            }
+            System.out.println("File edited.");
+        }
+        catch (IOException e){
+            System.out.println("IOException");
+        }
+
     }
 
     private static void descItem(){
